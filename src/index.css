@@ -66,3 +66,40 @@ body {
   transform: translateY(-3px);
   box-shadow: 0 12px 32px rgba(0,0,0,0.24) !important;
 }
+
+/* ── Before / After section adjustments ── */
+.before-after-grid {
+  padding-left: 1rem;
+  padding-right: 1rem;
+  margin-top: 1.25rem;
+}
+.before-after-grid .card-hover {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+  border-radius: 18px;
+  overflow: hidden;
+}
+.before-after-grid .card-hover img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.6s ease, filter 0.4s ease;
+}
+.before-after-grid .card-hover:hover img {
+  transform: scale(1.03);
+  filter: none;
+}
+.before-after-grid .w-11.h-11 {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+
+/* Responsive columns to match design */
+@media (max-width: 1200px) {
+  .before-after-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@media (max-width: 900px) {
+  .before-after-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 520px) {
+  .before-after-grid { grid-template-columns: repeat(1, minmax(0,1fr)); }
+  .before-after-grid .card-hover img { height: 220px !important; }
+}
