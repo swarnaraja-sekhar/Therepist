@@ -96,10 +96,10 @@ function App() {
 
         {/* Hero Content */}
         <div className="relative z-10 flex items-center min-h-screen">
-          <div className="w-full pt-28 pb-16 flex">
+          <div className="w-full pt-28 pb-16 flex flex-col lg:flex-row items-center lg:items-stretch">
 
             {/* Left Text Content */}
-            <div className="flex flex-col justify-center w-[46%] pl-8 lg:pl-16 pr-6">
+            <div className="flex flex-col justify-center w-full lg:w-[46%] px-6 md:px-12 lg:pl-16 lg:pr-6">
 
               {/* Eyebrow */}
               <div className="hero-item flex items-center gap-2 mb-6" style={{ animationDelay: '0.1s' }}>
@@ -186,7 +186,7 @@ function App() {
         </div>
 
         {/* ─── FLOATING STAT CARDS (right edge, vertically centered) ─── */}
-        <div className="absolute right-0 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-3 w-[250px]">
+        <div className="hidden lg:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 flex-col gap-3 w-[250px]">
           {[
             { icon: <Calendar size={20} />, title: 'Only 3 openings left this month', sub: 'Limited availability' },
             { icon: <Users size={20} />, title: '200+ Clients Helped', sub: 'Transforming lives' },
@@ -217,14 +217,52 @@ function App() {
 
       </section>
 
+      {/* ─── TRUST BANNER ─── */}
+      <div className="bg-[#f0ebe3] text-[#1e241e] py-7 border-b border-[#d8d3cb]">
+        <div className="max-w-7xl mx-auto px-8 lg:px-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+          {[
+            { icon: <Lock size={26} strokeWidth={1.5} />, main: 'Your privacy is protected.', sub: '100% confidential & secure.' },
+            { icon: <Flower2 size={26} strokeWidth={1.5} />, main: 'A safe, supportive space', sub: 'where real healing begins.' },
+            { icon: <HeadphonesIcon size={26} strokeWidth={1.5} />, main: 'AI Assistant available 24/7', sub: 'to answer questions & help you book.' },
+          ].map(({ icon, main, sub }, i) => (
+            <div key={i} className={`reveal d-${i * 100 + 100} flex items-center gap-4 ${i < 2 ? 'md:border-r border-[#d8d3cb]' : ''}`}>
+              <div className="text-[#1e241e] shrink-0">{icon}</div>
+              <div className="text-[13px] leading-snug">
+                <span className="font-semibold">{main}</span><br />
+                <span className="text-[#1e241e]/65">{sub}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ─── PRESS / FEATURED IN ─── */}
+      <div className="bg-[#606a58] text-[#e8e4d4] py-5">
+        <div className="max-w-7xl mx-auto px-8 lg:px-16 flex flex-col md:flex-row items-center gap-6 lg:gap-12">
+          <div className="text-[10px] font-bold tracking-[0.25em] shrink-0 md:border-r border-[#e8e4d4]/30 md:pr-8 uppercase">
+            As Featured In
+          </div>
+          <div className="reveal flex flex-wrap items-center justify-between w-full gap-4 opacity-90">
+            <span style={{ fontFamily: '"Playfair Display", serif' }} className="italic text-xl font-bold">Psychology Today</span>
+            <span style={{ fontFamily: '"Playfair Display", serif' }} className="text-xl font-bold tracking-tight">Forbes</span>
+            <span className="text-[17px] font-semibold tracking-tight" style={{ fontFamily: 'Inter, sans-serif' }}>mindbodygreen</span>
+            <span style={{ fontFamily: '"Playfair Display", serif' }} className="italic text-xl font-bold">Women'sHealth</span>
+            <span className="text-xl font-bold tracking-[0.18em]">INSIDER</span>
+            <span style={{ fontFamily: '"Playfair Display", serif' }} className="text-xl font-bold tracking-tight">
+              FAST<span className="not-italic font-sans">COMPANY</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
       {/* ─── YOU'RE NOT ALONE SECTION ─── */}
       <section className="bg-[#f4f0e8] relative overflow-hidden">
 
         {/* Upper: 3-column layout */}
-        <div className="grid grid-cols-12 items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch lg:items-end">
 
           {/* LEFT: Text */}
-          <div className="reveal from-left col-span-5 pt-16 pb-10 pl-14 lg:pl-20 pr-6">
+          <div className="reveal from-left col-span-1 lg:col-span-5 pt-16 pb-10 px-6 lg:pl-20 lg:pr-6">
             {/* Pill tag */}
             <div className="inline-flex items-center gap-2 bg-[#e2e8df] text-[#3d5a40] text-[11px] font-semibold tracking-wide px-3 py-1.5 rounded-full mb-7">
               <Flower2 size={12} />
@@ -248,17 +286,17 @@ function App() {
           </div>
 
           {/* CENTER: Woman Photo */}
-          <div className="reveal scale-in d-200 col-span-4 relative flex justify-center items-end">
+          <div className="reveal scale-in d-200 col-span-1 lg:col-span-4 relative flex justify-center items-end px-6 lg:px-0">
             <img
               src="/not-alone.png"
               alt="Woman looking thoughtful"
-              className="w-full h-[440px] object-cover object-top"
+              className="w-full h-[340px] md:h-[440px] object-cover object-top"
               style={{ borderRadius: '50% 50% 0 0 / 40% 40% 0 0' }}
             />
           </div>
 
           {/* RIGHT: Quote */}
-          <div className="reveal from-right d-100 col-span-3 pt-16 pb-10 pl-6 pr-10">
+          <div className="reveal from-right d-100 col-span-1 lg:col-span-3 pt-10 pb-16 px-6 lg:pl-6 lg:pr-10">
             <div style={{ fontFamily: '"Playfair Display", serif' }}
               className="text-[#c9a97a] text-[5rem] leading-none mb-2">"</div>
             <p style={{ fontFamily: '"Playfair Display", serif' }}
@@ -271,7 +309,7 @@ function App() {
 
         {/* ─── 6 Symptom Cards ─── */}
         <div className="bg-white/50 border-t border-[#e0dbd0]">
-          <div className="reveal px-14 lg:px-20 py-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5">
+          <div className="reveal px-6 md:px-14 lg:px-20 py-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5">
             {[
               { icon: <Flower2 size={22} />, bg: 'bg-[#f5e8e8]', color: 'text-[#b56b6b]', title: 'Constant Overthinking', desc: `Your mind won't slow down, even at night.` },
               { icon: <Heart size={22} />, bg: 'bg-[#fdeede]', color: 'text-[#c4834a]', title: 'Emotional Exhaustion', desc: 'You wake up tired, no matter how much you sleep.' },
@@ -330,43 +368,7 @@ function App() {
 
       </section>
 
-      {/* ─── TRUST BANNER ─── */}
-      <div className="bg-[#f0ebe3] text-[#1e241e] py-7 border-b border-[#d8d3cb]">
-        <div className="max-w-7xl mx-auto px-8 lg:px-16 grid grid-cols-1 md:grid-cols-3 gap-8">
-          {[
-            { icon: <Lock size={26} strokeWidth={1.5} />, main: 'Your privacy is protected.', sub: '100% confidential & secure.' },
-            { icon: <Flower2 size={26} strokeWidth={1.5} />, main: 'A safe, supportive space', sub: 'where real healing begins.' },
-            { icon: <HeadphonesIcon size={26} strokeWidth={1.5} />, main: 'AI Assistant available 24/7', sub: 'to answer questions & help you book.' },
-          ].map(({ icon, main, sub }, i) => (
-            <div key={i} className={`reveal d-${i * 100 + 100} flex items-center gap-4 ${i < 2 ? 'md:border-r border-[#d8d3cb]' : ''}`}>
-              <div className="text-[#1e241e] shrink-0">{icon}</div>
-              <div className="text-[13px] leading-snug">
-                <span className="font-semibold">{main}</span><br />
-                <span className="text-[#1e241e]/65">{sub}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
 
-      {/* ─── PRESS / FEATURED IN ─── */}
-      <div className="bg-[#606a58] text-[#e8e4d4] py-5">
-        <div className="max-w-7xl mx-auto px-8 lg:px-16 flex flex-col md:flex-row items-center gap-6 lg:gap-12">
-          <div className="text-[10px] font-bold tracking-[0.25em] shrink-0 md:border-r border-[#e8e4d4]/30 md:pr-8 uppercase">
-            As Featured In
-          </div>
-          <div className="reveal flex flex-wrap items-center justify-between w-full gap-4 opacity-90">
-            <span style={{ fontFamily: '"Playfair Display", serif' }} className="italic text-xl font-bold">Psychology Today</span>
-            <span style={{ fontFamily: '"Playfair Display", serif' }} className="text-xl font-bold tracking-tight">Forbes</span>
-            <span className="text-[17px] font-semibold tracking-tight" style={{ fontFamily: 'Inter, sans-serif' }}>mindbodygreen</span>
-            <span style={{ fontFamily: '"Playfair Display", serif' }} className="italic text-xl font-bold">Women'sHealth</span>
-            <span className="text-xl font-bold tracking-[0.18em]">INSIDER</span>
-            <span style={{ fontFamily: '"Playfair Display", serif' }} className="text-xl font-bold tracking-tight">
-              FAST<span className="not-italic font-sans">COMPANY</span>
-            </span>
-          </div>
-        </div>
-      </div>
 
       {/* ─── TRANSFORMATION SECTION ─── */}
       <section className="relative overflow-hidden" style={{ background: '#0f1410' }}>
@@ -619,7 +621,7 @@ function App() {
           </p>
 
           {/* ── Step Connector Row ── */}
-          <div className="relative flex items-end justify-between mb-[-32px] px-[calc(16.666%/2)]" style={{ zIndex: 10 }}>
+          <div className="hidden md:flex relative items-end justify-between mb-[-32px] px-[calc(16.666%/2)]" style={{ zIndex: 10 }}>
             {/* Step 1 */}
             <div className="flex flex-col items-center gap-2">
               <div
@@ -689,7 +691,7 @@ function App() {
           </div>
 
           {/* ── 3 Step Cards ── */}
-          <div className="grid grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
                 num: '01',
@@ -892,10 +894,10 @@ function App() {
       {/* ─── WHY JENNIFER IS DIFFERENT SECTION ─── */}
       <section className="relative overflow-hidden" style={{ background: '#111c10' }}>
 
-        <div className="flex min-h-[680px]">
+        <div className="flex flex-col lg:flex-row min-h-[680px]">
 
           {/* ── LEFT: Jennifer portrait + floating quote ── */}
-          <div className="relative w-[38%] shrink-0">
+          <div className="relative w-full lg:w-[38%] min-h-[380px] lg:min-h-auto shrink-0">
             {/* Portrait photo — full height */}
             <img
               src="/jennifer-portrait.png"
@@ -942,7 +944,7 @@ function App() {
           </div>
 
           {/* ── RIGHT: Content ── */}
-          <div className="flex-1 flex flex-col justify-center px-10 lg:px-14 py-16">
+          <div className="w-full lg:flex-1 flex flex-col justify-center px-6 lg:px-14 py-16">
 
             {/* Eyebrow */}
             <div className="reveal flex items-center gap-2 mb-5">
@@ -973,7 +975,7 @@ function App() {
             </p>
 
             {/* ── Top 5 Feature Cards ── */}
-            <div className="reveal d-200 grid grid-cols-5 gap-3 mb-4">
+            <div className="reveal d-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-4">
               {[
                 { icon: <Users size={20} />, title: 'Personalized\nCare', desc: 'Every session is tailored to you, your story, and your goals. You\'re never just a number here.' },
                 { icon: <Shield size={20} />, title: 'Evidence-Based\nApproach', desc: 'Proven therapeutic methods grounded in science — so you get real results that last.' },
@@ -1008,7 +1010,7 @@ function App() {
 
             {/* ── Bottom 5 Stats Row ── */}
             <div
-              className="reveal d-300 grid grid-cols-5 gap-3 rounded-2xl p-4"
+              className="reveal d-300 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-3 rounded-2xl p-6 lg:p-4"
               style={{ background: '#141d12', border: '1px solid rgba(201,169,122,0.08)' }}
             >
               {[
@@ -1062,10 +1064,10 @@ function App() {
         </div>
 
         {/* ── MAIN 3-COL ROW ── */}
-        <div className="relative z-10 flex gap-8 px-10 lg:px-16 pt-16 pb-0 items-end">
+        <div className="relative z-10 flex flex-col lg:flex-row gap-10 lg:gap-8 px-6 lg:px-16 pt-16 pb-0 items-center lg:items-end">
 
           {/* LEFT: Text + Features */}
-          <div className="w-[33%] shrink-0 flex flex-col pb-12">
+          <div className="w-full lg:w-[33%] shrink-0 flex flex-col pb-6 lg:pb-12">
 
             <div className="reveal flex items-center gap-2 mb-5">
               <Sparkles size={13} className="text-[#c9a97a]" />
@@ -1122,7 +1124,7 @@ function App() {
           </div>
 
           {/* CENTER: Chat UI Mockup */}
-          <div className="flex-1 flex justify-center items-end">
+          <div className="w-full lg:flex-1 flex justify-center items-end pb-6 lg:pb-0">
             <div
               className="w-full max-w-[340px] rounded-t-3xl flex flex-col"
               style={{
@@ -1201,7 +1203,7 @@ function App() {
           </div>
 
           {/* RIGHT: 24/7 card */}
-          <div className="w-[21%] shrink-0 flex flex-col items-center justify-center pb-16">
+          <div className="w-full lg:w-[21%] shrink-0 flex flex-col items-center justify-center pb-16 lg:pb-16">
             <div
               className="w-full rounded-2xl p-6 text-center flex flex-col items-center gap-3"
               style={{ background: 'rgba(20,29,18,0.82)', backdropFilter: 'blur(16px)', border: '1px solid rgba(201,169,122,0.15)', boxShadow: '0 8px 40px rgba(0,0,0,0.4)' }}
@@ -1229,16 +1231,16 @@ function App() {
 
         {/* ── BOTTOM CAPABILITIES PANEL ── */}
         <div
-          className="relative z-10 mx-10 lg:mx-16 mt-8 rounded-2xl"
+          className="relative z-10 mx-6 lg:mx-16 mt-8 rounded-2xl"
           style={{ background: 'rgba(20,29,18,0.72)', backdropFilter: 'blur(12px)', border: '1px solid rgba(201,169,122,0.1)' }}
         >
-          <div className="flex items-center gap-6 px-8 py-6">
-            <div className="flex items-center gap-2 shrink-0 border-r border-white/8 pr-7 mr-1">
+          <div className="flex flex-col lg:flex-row items-center lg:items-stretch gap-6 px-6 lg:px-8 py-6">
+            <div className="flex items-center gap-2 shrink-0 border-b lg:border-b-0 lg:border-r border-white/8 pb-4 lg:pb-0 lg:pr-7 lg:mr-1 w-full lg:w-auto justify-center lg:justify-start">
               <Sparkles size={13} className="text-[#c9a97a]" />
               <span className="text-white text-[13.5px] font-semibold max-w-[160px] leading-snug">Here's what our AI Assistant can help you with</span>
             </div>
 
-            <div className="flex-1 grid grid-cols-5 gap-4">
+            <div className="w-full lg:flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-4">
               {[
                 { icon: <Heart size={19} />, label: 'Emotional Support', desc: "Talk about what you're feeling anytime." },
                 { icon: <BookOpen size={19} />, label: 'Therapy Resources', desc: 'Access articles, exercises, and self-help tools.' },
@@ -1256,7 +1258,7 @@ function App() {
               ))}
             </div>
 
-            <div className="shrink-0 border-l border-white/8 pl-7 flex flex-col gap-3 max-w-[190px]">
+            <div className="shrink-0 border-t lg:border-t-0 lg:border-l border-white/8 pt-6 lg:pt-0 pl-0 lg:pl-7 flex flex-col gap-3 w-full lg:max-w-[190px] items-center lg:items-start text-center lg:text-left">
               <div className="text-[#c9a97a] text-[2rem] leading-none" style={{ fontFamily: '"Playfair Display", serif' }}>"</div>
               <p style={{ fontFamily: '"Playfair Display", serif' }} className="text-white text-[1rem] font-medium leading-snug">
                 Healing starts with a conversation. Let's start yours today.
@@ -1274,7 +1276,7 @@ function App() {
 
         {/* ── Trust bar ── */}
         <div
-          className="relative z-10 px-10 lg:px-16 py-4 flex items-center justify-between mt-8"
+          className="relative z-10 px-6 lg:px-16 py-6 flex flex-col sm:flex-row gap-6 items-center justify-between mt-8"
           style={{ borderTop: '1px solid rgba(201,169,122,0.10)', background: 'rgba(8,12,7,0.9)' }}
         >
           <div className="flex items-center gap-3">
@@ -1324,11 +1326,11 @@ function App() {
         </div>
 
         {/* ── HERO CONTENT AREA ── */}
-        <div className="relative z-10 px-12 lg:px-20 pt-16 pb-0">
-          <div className="flex gap-0 items-start">
+        <div className="relative z-10 px-6 lg:px-20 pt-16 pb-0">
+          <div className="flex flex-col lg:flex-row gap-10 lg:gap-0 items-center lg:items-start">
 
             {/* LEFT: Main content — 60% */}
-            <div className="w-[60%] shrink-0">
+            <div className="w-full lg:w-[60%] shrink-0">
 
               {/* Eyebrow */}
               <div className="reveal flex items-center gap-2 mb-5">
@@ -1365,13 +1367,13 @@ function App() {
               </p>
 
               {/* 3 affirmation items */}
-              <div className="reveal d-300 flex gap-0 justify-between mb-14 pr-8">
+              <div className="reveal d-300 flex flex-col sm:flex-row gap-6 sm:gap-0 justify-between mb-14 pr-0 lg:pr-8">
                 {[
                   { icon: <Heart size={20} />, line1: 'You are worthy', line2: 'of support, peace,', line3: 'and a life you love.' },
                   { icon: <Leaf size={20} />, line1: 'Change is possible.', line2: 'Healing starts now,', line3: 'and hope is real.' },
                   { icon: <Sparkles size={20} />, line1: 'A brighter tomorrow', line2: 'is waiting, and you', line3: "don't have to earn it." },
                 ].map(({ icon, line1, line2, line3 }) => (
-                  <div key={line1} className="flex flex-col items-center text-center gap-3 w-[30%]">
+                  <div key={line1} className="flex flex-col items-center text-center gap-3 w-full sm:w-[30%]">
                     <div
                       className="w-12 h-12 rounded-full flex items-center justify-center"
                       style={{ background: 'rgba(201,169,122,0.07)', border: '1px solid rgba(201,169,122,0.28)', color: '#c9a97a' }}
@@ -1387,9 +1389,9 @@ function App() {
             </div>
 
             {/* RIGHT: Floating quote card — 40% */}
-            <div className="flex-1 flex justify-end pt-6 pr-2">
+            <div className="w-full lg:flex-1 flex justify-center lg:justify-end pt-6 pb-12 lg:pb-0 pr-0 lg:pr-2">
               <div
-                className="reveal rounded-2xl px-8 py-7 w-[300px]"
+                className="reveal rounded-2xl px-8 py-7 w-full max-w-[320px]"
                 style={{
                   background: 'rgba(12,18,10,0.78)',
                   backdropFilter: 'blur(20px)',
@@ -1493,11 +1495,11 @@ function App() {
 
         {/* ── PROMISE BAR ── */}
         <div
-          className="relative z-10 mt-4 px-10 lg:px-16 py-5 flex items-center gap-8"
+          className="relative z-10 mt-4 px-6 lg:px-16 py-6 flex flex-col lg:flex-row items-center lg:items-center gap-6 lg:gap-8"
           style={{ background: 'rgba(10,14,9,0.92)', borderTop: '1px solid rgba(201,169,122,0.10)' }}
         >
           {/* Promise label */}
-          <div className="flex items-center gap-3 shrink-0 border-r border-white/8 pr-8">
+          <div className="flex items-center gap-3 shrink-0 border-b lg:border-b-0 lg:border-r border-white/8 pb-4 lg:pb-0 pr-0 lg:pr-8 w-full lg:w-auto justify-center lg:justify-start">
             <div
               className="w-10 h-10 rounded-full flex items-center justify-center shrink-0"
               style={{ background: 'rgba(201,169,122,0.08)', border: '1px solid rgba(201,169,122,0.25)', color: '#c9a97a' }}
@@ -1510,7 +1512,7 @@ function App() {
           </div>
 
           {/* 4 trust items */}
-          <div className="flex-1 grid grid-cols-4 gap-6">
+          <div className="w-full lg:flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               { icon: <Lock size={16} />, title: 'Safe & Confidential', desc: 'Your privacy is always protected.' },
               { icon: <Heart size={16} />, title: 'Compassionate Care', desc: "You'll always be met with kindness." },
@@ -1593,7 +1595,7 @@ function App() {
           </div>
 
           {/* ── 3 Testimonial Cards ── */}
-          <div className="grid grid-cols-3 gap-5 items-center mb-10">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch mb-10">
 
             {/* LEFT: Text testimonial */}
             <div
@@ -1726,7 +1728,7 @@ function App() {
             className="reveal rounded-2xl mb-0"
             style={{ background: 'rgba(15,22,13,0.85)', border: '1px solid rgba(201,169,122,0.10)' }}
           >
-            <div className="grid grid-cols-5 divide-x divide-white/6 px-2 py-6">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-y-6 md:gap-y-0 divide-x-0 md:divide-x divide-white/6 px-2 py-6">
               {[
                 { icon: <Users size={22} />, stat: '200+', label: 'Clients Helped', sub: 'And counting' },
                 { icon: <Star size={22} />, stat: '4.9/5', label: 'Average Rating', sub: 'Across all platforms' },
